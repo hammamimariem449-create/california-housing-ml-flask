@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estimateur Immobilier ML — API Flask</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="hero">
+      <div>
+        <span class="badge">ISI Kef • Filière L3 • Mini-Projet Machine Learning</span>
+        <h1>Prédiction de la Valeur Immobilière</h1>
+        <p class="subtitle">
+          Interface web connectée à l'API Python Flask pour estimer le prix médian d'un logement
+          à partir des caractéristiques du quartier (jeu California Housing).
+        </p>
+      </div>
+      <div class="api-status" id="api-status">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Vérification de l'API...</span>
+      </div>
+    </header>
+
+    <main class="grid-layout">
+      <section class="card form-card">
+        <div class="card-header">
+          <h2>Paramètres du quartier</h2>
+          <div class="presets">
+            <span class="presets-label">Exemples rapides :</span>
+            <button type="button" class="btn-chip" data-preset="modest">Quartier modeste</button>
+            <button type="button" class="btn-chip" data-preset="average">Quartier moyen</button>
+            <button type="button" class="btn-chip" data-preset="coastal">Quartier côtier aisé</button>
+          </div>
+        </div>
+
+        <form id="prediction-form">
+          <div class="fields-grid">
+            <div class="field">
+              <label for="MedInc">Revenu médian (<code>MedInc</code>)</label>
+              <input type="number" id="MedInc" name="MedInc" step="0.01" min="0.1" max="20" value="3.87" required />
+              <small>En dizaines de milliers de $ (ex : 3.87 = 38 700 $)</small>
+            </div>
+
+            <div class="field">
+              <label for="HouseAge">Âge médian des logements (<code>HouseAge</code>)</label>
+              <input type="number" id="HouseAge" name="HouseAge" step="1" min="1" max="100" value="28" required />
+              <small>En années (1 à 100)</small>
+            </div>
+
+            <div class="field">
+              <label for="AveRooms">Pièces moyennes / logement (<code>AveRooms</code>)</label>
+              <input type="number" id="AveRooms" name="AveRooms" step="0.01" min="1" max="50" value="5.4" required />
+              <small>Nombre moyen total de pièces</small>
+            </div>
+
+            <div class="field">
+              <label for="AveBedrms">Chambres moyennes / logement (<code>AveBedrms</code>)</label>
+              <input type="number" id="AveBedrms" name="AveBedrms" step="0.01" min="0.5" max="20" value="1.08" required />
+              <small>Nombre moyen de chambres à coucher</small>
+            </div>
+
+            <div class="field">
+              <label for="Population">Population du secteur (<code>Population</code>)</label>
+              <input type="number" id="Population" name="Population" step="1" min="1" max="50000" value="1425" required />
+              <small>Nombre d'habitants dans le bloc</small>
+            </div>
+
+            <div class="field">
+              <label for="AveOccup">Occupants moyens / logement (<code>AveOccup</code>)</label>
+              <input type="number" id="AveOccup" name="AveOccup" step="0.01" min="0.5" max="50" value="2.9" required />
+              <small>Nombre moyen de personnes par foyer</small>
+            </div>
+
+            <div class="field">
+              <label for="Latitude">Latitude (<code>Latitude</code>)</label>
+              <input type="number" id="Latitude" name="Latitude" step="0.01" min="32" max="42.5" value="34.05" required />
+              <small>Californie : 32.0 à 42.5 (Los Angeles ≈ 34.05)</small>
+            </div>
+
+            <div class="field">
+              <label for="Longitude">Longitude (<code>Longitude</code>)</label>
+              <input type="number" id="Longitude" name="Longitude" step="0.01" min="-125" max="-113.5" value="-118.24" required />
+              <small>Californie : -125.0 à -113.5 (LA ≈ -118.24)</small>
+            </div>
+          </div>
+
+          <div id="error-box" class="error-box hidden" role="alert"></div>
+
+          <div class="actions">
+            <button type="submit" id="submit-btn" class="btn-primary">
+              Estimer la valeur du bien
+            </button>
+            <button type="button" id="reset-btn" class="btn-secondary">
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="side-column">
+        <section class="card result-card">
+          <h2>Résultat de la prédiction</h2>
+          <div id="result-placeholder" class="result-placeholder">
+            Renseignez les paramètres du quartier puis cliquez sur
+            <strong>« Estimer la valeur du bien »</strong> pour interroger l'API.
+          </div>
+
+          <div id="result-content" class="result-content hidden">
+            <div class="price-display">
+              <span class="price-label">Valeur médiane estimée</span>
+              <strong class="price-value" id="price-usd">—</strong>
+              <span class="price-raw">Valeur brute du modèle : <strong id="price-raw">—</strong> (× 100 000 $)</span>
+            </div>
+            <div class="gauge-track" aria-hidden="true">
+              <div class="gauge-fill" id="gauge-fill"></div>
+            </div>
+            <div class="gauge-labels">
+              <span>50 k$</span>
+              <span>250 k$</span>
+              <span>500 k$+</span>
+            </div>
+            <div class="model-tag">
+              Modèle utilisé : <strong id="used-model">—</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="card metrics-card">
+          <h2>Performance du modèle (jeu de test)</h2>
+          <div class="metrics-grid">
+            <div class="metric-item">
+              <span class="metric-name">MAE</span>
+              <strong class="metric-val" id="metric-mae">—</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-name">MSE</span>
+              <strong class="metric-val" id="metric-mse">—</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-name">RMSE</span>
+              <strong class="metric-val" id="metric-rmse">—</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-name">Score R²</span>
+              <strong class="metric-val" id="metric-r2">—</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="card history-card">
+          <h2>Historique des estimations</h2>
+          <div id="history-empty" class="history-empty">Aucune estimation effectuée pour l'instant.</div>
+          <ul id="history-list" class="history-list"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

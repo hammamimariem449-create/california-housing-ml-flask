@@ -1,0 +1,167 @@
+{
+  "dataset": "California Housing (scikit-learn)",
+  "target": "MedHouseVal",
+  "target_unit": "100 000 USD",
+  "features": [
+    "MedInc",
+    "HouseAge",
+    "AveRooms",
+    "AveBedrms",
+    "Population",
+    "AveOccup",
+    "Latitude",
+    "Longitude"
+  ],
+  "split": {
+    "train_size": 16512,
+    "test_size": 4128,
+    "test_ratio": 0.2,
+    "random_state": 42
+  },
+  "selected_model": "Forêt Aléatoire (Random Forest)",
+  "selected_model_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 18,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 3,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 120,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "selected_model_metrics": {
+    "MAE": 0.3284,
+    "MSE": 0.2576,
+    "RMSE": 0.5075,
+    "R2": 0.8034
+  },
+  "comparison": [
+    {
+      "Modèle": "Forêt Aléatoire (Random Forest)",
+      "MAE": 0.3284,
+      "MSE": 0.2576,
+      "RMSE": 0.5075,
+      "R2": 0.8034
+    },
+    {
+      "Modèle": "Arbre de Décision (max_depth=10)",
+      "MAE": 0.4194,
+      "MSE": 0.3779,
+      "RMSE": 0.6148,
+      "R2": 0.7116
+    },
+    {
+      "Modèle": "KNN (k=10)",
+      "MAE": 0.4403,
+      "MSE": 0.4215,
+      "RMSE": 0.6493,
+      "R2": 0.6783
+    },
+    {
+      "Modèle": "Régression Polynomiale (deg=2, Ridge)",
+      "MAE": 0.4676,
+      "MSE": 0.451,
+      "RMSE": 0.6715,
+      "R2": 0.6559
+    },
+    {
+      "Modèle": "Régression Linéaire",
+      "MAE": 0.5332,
+      "MSE": 0.5559,
+      "RMSE": 0.7456,
+      "R2": 0.5758
+    }
+  ],
+  "linear_regression_params": {
+    "intercept": 2.0719,
+    "standardized_coefficients": {
+      "MedInc": 0.8544,
+      "HouseAge": 0.1225,
+      "AveRooms": -0.2944,
+      "AveBedrms": 0.3393,
+      "Population": -0.0023,
+      "AveOccup": -0.0408,
+      "Latitude": -0.8969,
+      "Longitude": -0.8698
+    }
+  },
+  "feature_importances": {
+    "MedInc": 0.5472,
+    "HouseAge": 0.0522,
+    "AveRooms": 0.0392,
+    "AveBedrms": 0.0234,
+    "Population": 0.0243,
+    "AveOccup": 0.1383,
+    "Latitude": 0.0877,
+    "Longitude": 0.0876
+  },
+  "residual_stats": {
+    "mean": -0.0066,
+    "std": 0.5075,
+    "min": -2.9478,
+    "max": 3.2014,
+    "q25": -0.2343,
+    "median": -0.0459,
+    "q75": 0.1529
+  },
+  "feature_ranges": {
+    "MedInc": {
+      "min": 0.5,
+      "max": 15.0,
+      "median": 3.535,
+      "mean": 3.871
+    },
+    "HouseAge": {
+      "min": 1.0,
+      "max": 52.0,
+      "median": 29.0,
+      "mean": 28.639
+    },
+    "AveRooms": {
+      "min": 0.846,
+      "max": 141.909,
+      "median": 5.229,
+      "mean": 5.429
+    },
+    "AveBedrms": {
+      "min": 0.333,
+      "max": 34.067,
+      "median": 1.049,
+      "mean": 1.097
+    },
+    "Population": {
+      "min": 3.0,
+      "max": 35682.0,
+      "median": 1166.0,
+      "mean": 1425.477
+    },
+    "AveOccup": {
+      "min": 0.692,
+      "max": 1243.333,
+      "median": 2.818,
+      "mean": 3.071
+    },
+    "Latitude": {
+      "min": 32.54,
+      "max": 41.95,
+      "median": 34.26,
+      "mean": 35.632
+    },
+    "Longitude": {
+      "min": -124.35,
+      "max": -114.31,
+      "median": -118.49,
+      "mean": -119.57
+    }
+  }
+}

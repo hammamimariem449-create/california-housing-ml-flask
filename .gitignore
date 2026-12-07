@@ -1,0 +1,13 @@
+# Environnement virtuel & caches Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Archive de remise (générée localement)
+*.zip
+
+# Fichiers OS / éditeur
+.DS_Store
+Thumbs.db
+.vscode/
